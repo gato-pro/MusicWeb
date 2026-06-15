@@ -17,6 +17,7 @@ const state = {
 };
 
 const elements = {
+  mediaStage: document.getElementById('mediaStage'),
   audioGrid: document.getElementById('audioGrid'),
   videoGrid: document.getElementById('videoGrid'),
   audioCount: document.getElementById('audioCount'),
@@ -36,6 +37,7 @@ const elements = {
   nextBtn: document.getElementById('nextBtn'),
   repeatBtn: document.getElementById('repeatBtn'),
   shuffleBtn: document.getElementById('shuffleBtn'),
+  fullscreenBtn: document.getElementById('fullscreenBtn'),
   progressBar: document.getElementById('progressBar'),
   volumeBar: document.getElementById('volumeBar'),
   timeLabel: document.getElementById('timeLabel'),
@@ -135,15 +137,19 @@ function playMedia(type, index) {
   renderLibrary();
 
   if (type === 'audio') {
-    elements.audioPlayer.hidden = false;
-    elements.videoPlayer.hidden = true;
+    elements.mediaStage.classList.remove('video-mode');
+    elements.playerThumb.style.display = 'block';
+    elements.audioPlayer.style.display = 'block';
+    elements.videoPlayer.style.display = 'none';
     elements.audioPlayer.src = item.file;
     elements.audioPlayer.load();
     elements.audioPlayer.play().catch(() => setStatus('Playback was blocked. Click play again.', true));
     elements.playBtn.textContent = '❚❚';
   } else {
-    elements.videoPlayer.hidden = false;
-    elements.audioPlayer.hidden = true;
+    elements.mediaStage.classList.add('video-mode');
+    elements.playerThumb.style.display = 'none';
+    elements.audioPlayer.style.display = 'none';
+    elements.videoPlayer.style.display = 'block';
     elements.videoPlayer.src = item.file;
     elements.videoPlayer.load();
     elements.videoPlayer.play().catch(() => setStatus('Video playback was blocked. Click play again.', true));
@@ -151,6 +157,17 @@ function playMedia(type, index) {
   }
 
   setStatus(`Now playing: ${item.title}`, false);
+}
+
+function toggleFullscreen() {
+  const video = elements.videoPlayer;
+  if (!video || !video.src) return;
+
+  if (!document.fullscreenElement) {
+    video.requestFullscreen().catch(() => setStatus('Fullscreen is not available for this browser.', true));
+  } else {
+    document.exitFullscreen();
+  }
 }
 
 function togglePlayback() {
@@ -217,6 +234,7 @@ function handleShuffleToggle() {
 
 function attachEvents() {
   elements.playBtn.addEventListener('click', togglePlayback);
+  elements.fullscreenBtn.addEventListener('click', toggleFullscreen);
   elements.prevBtn.addEventListener('click', prevMedia);
   elements.nextBtn.addEventListener('click', nextMedia);
   elements.repeatBtn.addEventListener('click', handleRepeatToggle);

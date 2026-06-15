@@ -79,8 +79,10 @@
 
       <aside class="player-panel">
         <div class="player-card">
-          <div class="player-thumb-wrap">
+          <div id="mediaStage" class="media-stage">
             <img id="playerThumb" src="assets/placeholder.svg" alt="Current media thumbnail" />
+            <audio id="audioPlayer" controls></audio>
+            <video id="videoPlayer" controls playsinline></video>
           </div>
 
           <div class="player-meta">
@@ -88,9 +90,6 @@
             <h3 id="playerTitle">Choose something to play</h3>
             <p id="playerDescription" class="subtle">The player updates automatically from your JSON library.</p>
           </div>
-
-          <audio id="audioPlayer" controls hidden></audio>
-          <video id="videoPlayer" controls playsinline hidden></video>
 
           <div class="transport-row">
             <button id="prevBtn" class="ghost-btn" type="button">⏮</button>
@@ -101,6 +100,7 @@
           <div class="player-controls">
             <button id="repeatBtn" class="chip-btn" type="button">🔁 Repeat</button>
             <button id="shuffleBtn" class="chip-btn" type="button">🔀 Shuffle</button>
+            <button id="fullscreenBtn" class="chip-btn" type="button">⛶ Fullscreen</button>
           </div>
 
           <label class="seek-wrap">

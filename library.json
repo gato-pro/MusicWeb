@@ -25,6 +25,12 @@
       "description": "Another sample video",
       "file": "media/video/video2.mp4",
       "thumbnail": "assets/video2.jpg"
+    },
+    {
+      "title": "2pac freestyle",
+      "description": "Tupac",
+      "file": "media/video/2PAC - Freestyle Studio [KYHnQ9IbeL4].mp4",
+      "thumbnail": "assets/video2.jpg"
     }
   ]
 }
