@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PulsePlay — Music & Video Library</title>
+    <meta name="description" content="A static GitHub Pages music and video player that loads media from library.json." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div>
+          <p class="eyebrow">Static Media Hub</p>
+          <h1>PulsePlay</h1>
+          <p class="subtle">A lightweight Spotify/VLC-style player for your GitHub Pages library.</p>
+        </div>
+
+        <nav class="nav-tabs" aria-label="Primary sections">
+          <button class="nav-tab active" data-view="music">Music</button>
+          <button class="nav-tab" data-view="video">Video</button>
+          <button class="nav-tab" data-view="library">Library</button>
+        </nav>
+
+        <div class="mini-card">
+          <h2>How to add files</h2>
+          <p>Drop new MP3/MP4 files into <strong>/media/audio</strong> or <strong>/media/video</strong>, then update <strong>library.json</strong>.</p>
+        </div>
+      </aside>
+
+      <main class="content-area">
+        <header class="topbar">
+          <label class="search-box" for="searchInput">
+            <span>🔎</span>
+            <input id="searchInput" type="search" placeholder="Search songs and videos..." />
+          </label>
+          <div class="status-pill" id="statusMessage">Loading library…</div>
+        </header>
+
+        <section class="hero-card">
+          <div>
+            <p class="eyebrow">Now playing</p>
+            <h2 id="currentTitle">Select a track or video</h2>
+            <p id="currentDescription" class="subtle">Your library loads directly from library.json.</p>
+          </div>
+          <div class="hero-badge">No backend • No database • GitHub Pages ready</div>
+        </section>
+
+        <section class="grid-layout">
+          <article class="panel">
+            <div class="panel-heading">
+              <div>
+                <p class="eyebrow">Music</p>
+                <h3>Audio library</h3>
+              </div>
+              <span class="pill" id="audioCount">0 tracks</span>
+            </div>
+            <div id="audioGrid" class="media-grid"></div>
+          </article>
+
+          <article class="panel">
+            <div class="panel-heading">
+              <div>
+                <p class="eyebrow">Video</p>
+                <h3>Video library</h3>
+              </div>
+              <span class="pill" id="videoCount">0 videos</span>
+            </div>
+            <div id="videoGrid" class="media-grid"></div>
+          </article>
+        </section>
+      </main>
+
+      <aside class="player-panel">
+        <div class="player-card">
+          <div class="player-thumb-wrap">
+            <img id="playerThumb" src="assets/placeholder.svg" alt="Current media thumbnail" />
+          </div>
+
+          <div class="player-meta">
+            <p class="eyebrow" id="playerTypeLabel">Audio</p>
+            <h3 id="playerTitle">Choose something to play</h3>
+            <p id="playerDescription" class="subtle">The player updates automatically from your JSON library.</p>
+          </div>
+
+          <audio id="audioPlayer" controls hidden></audio>
+          <video id="videoPlayer" controls playsinline hidden></video>
+
+          <div class="transport-row">
+            <button id="prevBtn" class="ghost-btn" type="button">⏮</button>
+            <button id="playBtn" class="play-btn" type="button">▶</button>
+            <button id="nextBtn" class="ghost-btn" type="button">⏭</button>
+          </div>
+
+          <div class="player-controls">
+            <button id="repeatBtn" class="chip-btn" type="button">🔁 Repeat</button>
+            <button id="shuffleBtn" class="chip-btn" type="button">🔀 Shuffle</button>
+          </div>
+
+          <label class="seek-wrap">
+            <span id="timeLabel">0:00 / 0:00</span>
+            <input id="progressBar" type="range" min="0" max="100" value="0" />
+          </label>
+
+          <label class="volume-wrap">
+            <span>🔊</span>
+            <input id="volumeBar" type="range" min="0" max="1" step="0.01" value="0.8" />
+            <strong id="volumeLabel">80%</strong>
+          </label>
+        </div>
+      </aside>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>

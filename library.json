@@ -1,0 +1,30 @@
+{
+  "audio": [
+    {
+      "title": "Song 1",
+      "description": "My first song",
+      "file": "media/audio/song1.mp3",
+      "thumbnail": "assets/song1.jpg"
+    },
+    {
+      "title": "Song 2",
+      "description": "Another song",
+      "file": "media/audio/song2.mp3",
+      "thumbnail": "assets/song2.jpg"
+    }
+  ],
+  "video": [
+    {
+      "title": "Video 1",
+      "description": "Sample video",
+      "file": "media/video/video1.mp4",
+      "thumbnail": "assets/video1.jpg"
+    },
+    {
+      "title": "Video 2",
+      "description": "Another sample video",
+      "file": "media/video/video2.mp4",
+      "thumbnail": "assets/video2.jpg"
+    }
+  ]
+}
